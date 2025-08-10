@@ -1,0 +1,173 @@
+Here is a complete text document content you can save as, for example, `LEGAL_ADVISOR_SYSTEM_README.txt`. It starts with your GitHub project link and provides an explanation of the project, setup instructions, and usage guidelines.
+
+***
+
+# Legal Advisor System
+
+Project Repository:  
+https://github.com/IshwarPatro/Legal-Advisor-System.git
+
+***
+
+## Overview
+
+The Legal Advisor System is an AI-powered conversational assistant designed to help users with legal questions and document analysis. The system is built using a fine-tuned version of the Gemma 2B language model, optimized with LoRA (Low-Rank Adaptation) techniques for efficient performance.
+
+Key features include:
+
+- Dynamic upload and indexing of legal PDF documents.
+- Context-aware multi-turn question answering using legal texts.
+- Retrieval-augmented generation with legal clause citation.
+- Export answers with cited sources to PDF or DOCX.
+- Dockerized for easy deployment and portability.
+
+***
+
+## Project Structure
+
+- `Streamlit/app_lora.py`: Main Streamlit app code for the UI and backend.
+- `Dockerfile`: Docker container setup file for deployment.
+- `requirements.txt`: Python dependencies list.
+- `vector_index/`: Folder for FAISS vector indexes and metadata.
+- `contracts/`: Folder optionally used to hold contract files (usually ignored).
+- Model and checkpoints are fetched from Hugging Face (requires authentication).
+
+***
+
+## Prerequisites
+
+- Python 3.9 or Docker installed on your system.
+- Access to Hugging Face gated model `google/gemma-2b`.
+- A Hugging Face authentication token with permissions to this model.
+- Git and Git LFS (if pushing large files to the repository).
+- Basic command-line skills.
+
+***
+
+## Setup Instructions (Local Python Environment)
+
+1. Clone the project:
+
+   ```
+   git clone https://github.com/IshwarPatro/Legal-Advisor-System.git
+   cd Legal-Advisor-System
+   ```
+
+2. Create and activate a Python virtual environment:
+
+   ```bash
+   python3 -m venv legalenv
+   source legalenv/bin/activate
+   ```
+
+3. Upgrade pip and install dependencies:
+
+   ```bash
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+4. Set your Hugging Face token as an environment variable (replace with your actual token):
+
+   ```bash
+   export HF_TOKEN="hf_your_access_token_here"
+   ```
+
+   On Windows PowerShell:
+
+   ```powershell
+   setx HF_TOKEN "hf_your_access_token_here"
+   ```
+
+5. Run the Streamlit app:
+
+   ```bash
+   streamlit run Streamlit/app_lora.py --server.port=8501 --server.address=0.0.0.0
+   ```
+
+6. Open your web browser and go to:
+
+   ```
+   http://localhost:8501
+   ```
+
+***
+
+## Setup Instructions (Using Docker)
+
+1. Make sure you have Docker installed and running.
+
+2. Build the Docker image in the project root directory:
+
+   ```bash
+   docker build -t legal-ai-assistant .
+   ```
+
+3. Run the Docker container with your Hugging Face token:
+
+   ```bash
+   docker run -p 8501:8501 -e HF_TOKEN="hf_your_access_token_here" legal-ai-assistant
+   ```
+
+4. Access the app in your browser:
+
+   ```
+   http://localhost:8501
+   ```
+
+***
+
+## Usage Instructions
+
+### Upload PDFs
+
+- Use the sidebar upload panel to upload new legal document PDFs.
+- The app extracts and indexes clauses using FAISS for fast retrieval.
+
+### Ask Legal Questions
+
+- Type your legal question in the input box.
+- Choose the answer style (Formal or Plain).
+- Click “Get Answer” to receive context-aware, sourced answers.
+- Download answers and supporting clauses as PDF or DOCX if needed.
+
+### Multi-Turn Conversations
+
+- Your session preserves previous questions and answers.
+- Queries build on the conversation history for context.
+
+***
+
+## Important Notes
+
+- Make sure you have access and are logged in to Hugging Face to retrieve the gated Gemma 2B model.
+- The environment variable `HF_TOKEN` must be set locally and in Docker for model downloads.
+- Use `http://localhost:8501` or `http://127.0.0.1:8501` to access the running app.
+- Avoid uploading extremely large files or model weights in the repository; use Git LFS or external hosting.
+
+***
+
+## Troubleshooting and Tips
+
+- If you see a blank page, ensure you are accessing `localhost` and not `0.0.0.0`.
+- Update pip and reinstall dependencies if you face import errors.
+- Use Git LFS for large files to avoid push errors.
+- Clear Streamlit cache with `streamlit cache clear` if needed.
+- Check browser console and Docker logs for detailed error information.
+
+***
+
+## Contact and Support
+
+For issues or feature requests, please open an issue on the project GitHub or reach out to the maintainer.
+
+***
+
+This document should help you get started with the Legal Advisor System project from cloning to usage. For further customization or deployment help, feel free to consult the project repository or ask for support.
+
+***
+
+You can save this as a `.txt` file and include it in your project for easy reference. Let me know if you want it formatted into markdown or PDF!
+
+Sources
+[1] Legal-Advisor-System.git https://github.com/IshwarPatro/Legal-Advisor-System.git

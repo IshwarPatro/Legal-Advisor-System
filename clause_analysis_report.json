@@ -1,0 +1,170 @@
+{
+  "generated_at": "2025-08-08 01:13:27",
+  "entries": [
+    {
+      "filename": "5-2021___supremecourt__2021__5__5_2021_36_1501_28814_Judgement_23-Jul-2021.pdf",
+      "clauses": [
+        {
+          "type": "termination_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "indemnity_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "arbitration_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        },
+        {
+          "type": "penalty_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        }
+      ]
+    },
+    {
+      "filename": "28-2021___supremecourt__2021__28__28_2021_38_14_25922_Judgement_03-Feb-2021.pdf",
+      "clauses": [
+        {
+          "type": "termination_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "indemnity_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "arbitration_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        },
+        {
+          "type": "penalty_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        }
+      ]
+    },
+    {
+      "filename": "70-2020___supremecourt__2020__70__70_2020_36_1503_26554_Judgement_01-Mar-2021.pdf",
+      "clauses": [
+        {
+          "type": "termination_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "indemnity_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "arbitration_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        },
+        {
+          "type": "penalty_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        }
+      ]
+    },
+    {
+      "filename": "82-2021___supremecourt__2021__82__82_2021_43_13_26745_Judgement_08-Mar-2021.pdf",
+      "clauses": [
+        {
+          "type": "termination_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "indemnity_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "arbitration_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        },
+        {
+          "type": "penalty_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        }
+      ]
+    },
+    {
+      "filename": "114-2021___supremecourt__2021__114__114_2021_38_1501_26229_Judgement_16-Feb-2021.pdf",
+      "clauses": [
+        {
+          "type": "termination_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "indemnity_clause",
+          "present": false,
+          "risk_lines": []
+        },
+        {
+          "type": "arbitration_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        },
+        {
+          "type": "penalty_clause",
+          "present": true,
+          "risk_lines": [],
+          "precedents": {
+            "lawyer_gpt": [],
+            "constitution": []
+          }
+        }
+      ]
+    }
+  ]
+}

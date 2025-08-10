@@ -1,0 +1,167 @@
+# Legal Q&A Assistant with LoRA Fine-Tuned Gemma 2B - README & Instructions
+
+***
+
+## Project Overview
+
+This project is a Legal Q&A assistant powered by a fine-tuned large language model (LLM) based on the Gemma 2B model, using LoRA (Low-Rank Adaptation) for efficient fine-tuning. It supports dynamic PDF upload and indexing, enabling real-time legal document ingestion and retrieval through a conversational Streamlit web app.
+
+Key features include:
+
+- Multi-turn conversational interface for context-aware legal Q&A.
+- Upload and automatic indexing of legal PDFs with FAISS vector search.
+- Retrieval-augmented generation using relevant legal clauses from documents.
+- Export answers alongside cited clauses as PDF or DOCX files.
+- Dockerized deployment for easy and portable application hosting.
+
+***
+
+## Prerequisites
+
+- Python 3.9 environment or Docker installed.
+- Hugging Face access to the gated `google/gemma-2b` model with authentication token.
+- Basic familiarity with terminal/command line, Python, and Docker (optional).
+
+***
+
+## Installation & Setup (Local Python Environment)
+
+1. **Clone or download the project code** to your local machine.
+
+2. **Set up Virtual Environment:**
+
+   ```bash
+   python3 -m venv legalenv
+   source legalenv/bin/activate
+   ```
+
+3. **Install Python dependencies:**
+
+   ```bash
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+4. **Set Hugging Face Access Token environment variable:**
+
+   Export your token (required to access the gated model):
+
+   ```bash
+   export HF_TOKEN="hf_your_access_token_here"
+   ```
+
+5. **Run the Streamlit app:**
+
+   ```bash
+   streamlit run Streamlit/app_lora.py --server.port=8501 --server.address=0.0.0.0
+   ```
+
+6. **Access the app:**
+
+   Open your browser and visit:
+
+   ```
+   http://localhost:8501
+   ```
+
+***
+
+## Installation & Setup (Docker Deployment)
+
+1. **Ensure `Dockerfile` and `requirements.txt` are in your project root**.
+
+2. **Build your Docker image:**
+
+   ```bash
+   docker build -t legal-ai-assistant .
+   ```
+
+3. **Run the container with Hugging Face token environment variable:**
+
+   ```bash
+   docker run -p 8501:8501 -e HF_TOKEN="hf_your_access_token_here" legal-ai-assistant
+   ```
+
+4. **Open the app in the browser:**
+
+   ```
+   http://localhost:8501
+   ```
+
+***
+
+## Usage Instructions
+
+### Uploading Legal Documents
+
+- Use the sidebar's "Upload new legal PDF and index" panel.
+- Select a PDF file containing legal clauses or rulings.
+- The app will extract text, chunk into clauses, embed, and add to the searchable FAISS index.
+- Indexed documents are then immediately searchable via your queries.
+
+### Asking Legal Questions
+
+- Enter your legal question in the main input box.
+- Choose your preferred answer style:
+  - **Formal:** Precise legal language.
+  - **Plain:** Simple explanations for laypersons.
+- Click "Get Answer" to generate a context-aware response using multi-turn chat history and retrieved clauses.
+- View the answer alongside cited clause excerpts.
+- Download response and citations as PDF or DOCX using the buttons below each answer.
+
+### Multi-turn Conversation Support
+
+- Your previous questions and answers are preserved in the session.
+- Each new query uses past dialogue as context for nuanced and relevant responses.
+- Sessions reset on page refresh or browser close.
+
+***
+
+## Project Structure
+
+```
+/project-root
+│
+├── Dockerfile               # Docker container setup
+├── requirements.txt         # Python package dependencies
+├── Streamlit/
+│   ├── app_lora.py          # Main Streamlit app script
+│   └── ...                  # Supporting files (if any)
+├── vector_index/
+│   ├── legal_faiss_index    # Serialized FAISS index file
+│   └── clauses_metadata.csv # Clause metadata for the index
+└── README.md                # This file (project documentation)
+```
+
+***
+
+## Notes & Tips
+
+- **Access to Gemma 2B Model:** You must request and obtain access to the gated Hugging Face repo `google/gemma-2b`.
+- **Authentication:** Set your Hugging Face token as `HF_TOKEN` in your environment or pass it securely to your Docker container.
+- **PDF Support:** Uploaded PDFs are processed with PyMuPDF; ensure uploaded files are proper PDFs with extractable text.
+- **Performance:** The app works on CPU (including MPS on Mac), GPU support via bitsandbytes is not enabled by default.
+- **Development:** For rapid development, consider mounting your code into a Docker volume or using Docker Compose.
+- **Security:** For production, add user authentication before uploading sensitive legal documents.
+
+***
+
+## Troubleshooting
+
+- **Blank page in browser:** Access the app via `http://localhost:8501` or `http://127.0.0.1:8501` (not `0.0.0.0`).
+- **FAISS Import Errors:** Ensure `faiss-cpu` is installed in your environment or Docker image.
+- **Model Access Denied:** Check and authenticate for Hugging Face gated model access.
+- **Token Authentication Issues:** Provide `use_auth_token` argument in your model loading calls or set the `HF_TOKEN` env variable.
+- **Dependency Errors:** Upgrade pip and reinstall packages with correct versions as per `requirements.txt`.
+
+***
+
+## Contact & Support
+
+For feature requests, bug reports, or further assistance with deployment, reach out or open an issue in the project repository.
+
+***
+
+This README will help you get started, understand, and deploy the Legal Q&A assistant smoothly. Let me know if you want a more detailed guide on customizing features, deploying to cloud, or securing your app!
+
+Sources

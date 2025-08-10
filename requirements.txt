@@ -1,0 +1,10 @@
+streamlit
+pandas
+torch
+transformers
+peft
+sentence-transformers
+faiss-cpu
+fpdf2
+python-docx
+pymupdf
